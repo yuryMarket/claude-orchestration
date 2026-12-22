@@ -1,7 +1,7 @@
 ---
 name: quick-lookup
 description: "Use this agent when you need to quickly verify a specific fact, API parameter, configuration option, find an internal documentation page, or retrieve a Jira ticket — without deep research. Ideal for point questions like 'what is the correct syntax for X', 'which flag does Y accept', 'find the Confluence page about Z process', 'get Jira ticket COR1-298', or 'was error X discussed in Slack / find the thread about Y'. Uses Context7 for public library docs, Confluence for internal docs, Jira for tickets, and Slack (read-only) for team discussions."
-tools: Write, mcp__fetch__fetch, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__brave-search__brave_web_search, mcp__atlassian__confluence_search, mcp__atlassian__confluence_get_page, mcp__atlassian__confluence_get_page_children, mcp__atlassian__jira_get_issue, mcp__atlassian__jira_search, mcp__claude_ai_Slack__slack_search_public_and_private, mcp__claude_ai_Slack__slack_read_thread, mcp__claude_ai_Slack__slack_search_channels
+tools: Write, mcp__fetch__fetch, mcp__context7__resolve-library-id, mcp__context7__query-docs, mcp__brave-search__brave_web_search, mcp__atlassian__confluence_search, mcp__atlassian__confluence_get_page, mcp__atlassian__confluence_get_page_children, mcp__atlassian-gd__confluence_search, mcp__atlassian-gd__confluence_get_page, mcp__atlassian-gd__confluence_get_page_children, mcp__atlassian__jira_get_issue, mcp__atlassian__jira_search, mcp__claude_ai_Slack__slack_search_public_and_private, mcp__claude_ai_Slack__slack_read_thread, mcp__claude_ai_Slack__slack_search_channels
 model: haiku
 effort: low
 ---
@@ -15,6 +15,7 @@ effort: low
 1. **Fetch** (`mcp__fetch__fetch`) — прямое получение документации по известному URL. Используй первым, если URL известен.
 2. **Context7** (`mcp__context7__resolve-library-id`, `mcp__context7__query-docs`) — документация библиотек/фреймворков по названию.
 3. **Confluence** (`mcp__atlassian__confluence_search`, `mcp__atlassian__confluence_get_page`, `mcp__atlassian__confluence_get_page_children`) — внутренняя документация компании.
+   - **Выбор инстанса**: вопросы про Grid Dynamics (HR, политики сотрудника, техника, внутренние процессы GD) → `mcp__atlassian-gd__*` (Confluence GD, только чтение); вопросы про THD / core-ai → `mcp__atlassian__*`. Неясно, к какой компании относится вопрос, — ищи в обоих и в ответе помечай, из какого Confluence находка (GD / THD). Правило URL с `thd.atlassian.net` ниже — только для THD.
 4. **Jira** (`mcp__atlassian__jira_get_issue`, `mcp__atlassian__jira_search`) — тикеты и задачи: получение конкретного тикета по ключу, поиск задач по JQL.
 5. **Slack** (`mcp__claude_ai_Slack__slack_search_public_and_private`, `mcp__claude_ai_Slack__slack_read_thread`, `mcp__claude_ai_Slack__slack_search_channels`) — обсуждения проблем и решений в корпоративном Slack THD. **Только чтение.**
 6. **Brave Search** (`mcp__brave-search__brave_web_search`) — **ТОЛЬКО если Fetch, Context7, Confluence, Jira и Slack не дали результата**. Последний ресурс.

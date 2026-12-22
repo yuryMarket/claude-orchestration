@@ -10,10 +10,19 @@
 | `context7` | `deep-researcher` | Глубокое исследование: сравнение, миграция |
 | `atlassian` (Confluence) | `quick-lookup` | Конкретная страница/процесс/runbook |
 | `atlassian` (Confluence) | `deep-researcher` | Анализ нескольких страниц |
+| `atlassian-gd` (Confluence Grid Dynamics) | `quick-lookup` | Конкретная страница/политика GD (HR, техника, процессы сотрудника) |
+| `atlassian-gd` (Confluence Grid Dynamics) | `deep-researcher` | Анализ нескольких страниц GD |
 | `claude.ai Atlassian Rovo` | `general-purpose` | Запись описания/заголовка Jira-тикета (`editJiraIssue`, markdown) и его обратное чтение (`getJiraIssue`); комментарии — через `atlassian` (`jira_add_comment` / `jira_edit_comment`) |
 | `claude.ai Slack` | `quick-lookup` | Точечный поиск: обсуждалась ли ошибка/проблема, найти тред |
 | `claude.ai Slack` | `deep-researcher` | Анализ обсуждений по теме в нескольких каналах |
 | `mcp__gcp__run_gcloud_command` | `infra-operator` | Все GCP CLI: delete, describe, list, IAM |
+
+## Два Atlassian-инстанса
+
+- `atlassian` — THD (заказчик): проект core-ai, тикеты `COR1-*`, Confluence THD
+- `atlassian-gd` — Grid Dynamics (работодатель), `https://griddynamics.atlassian.net/wiki`: только Confluence, **только чтение** (`READ_ONLY_MODE`, Jira отключена)
+- Вопросы про работодателя (HR, техника, политики сотрудника) → `atlassian-gd`; про THD / проект → `atlassian`. Инстансы не смешивать
+- `claude.ai Atlassian Rovo` и `claude.ai Slack` подключены только к THD; Slack Grid Dynamics недоступен
 
 ## Выбор субагента
 
